@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Klaus Ferreira — Desenvolvedor Java &amp; Angular</title>
+    <meta name="description"
+          content="Site pessoal de Klaus Ferreira, desenvolvedor Java & Angular e criador da DevCaminhante. Blog,
+          projetos e notas sobre desenvolvimento." />
+    <meta name="author" content="Klaus Ferreira" />
+    <meta name="theme-color" content="#090d12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f4f5f0" media="(prefers-color-scheme: light)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Klaus Ferreira" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content="Klaus Ferreira — Desenvolvedor Java & Angular" />
+    <meta property="og:description"
+      content="Site pessoal de Klaus Ferreira, desenvolvedor Java & Angular e criador da DevCaminhante." />
+    <meta property="og:image" content="https://klaus.devcaminhante.org/images/klaus.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Klaus Ferreira — Desenvolvedor Java & Angular" />
+    <meta name="twitter:image" content="https://klaus.devcaminhante.org/images/klaus.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="alternate" type="application/rss+xml" title="Klaus Ferreira — Blog" href="/rss.xml" />
+    <link rel="canonical" href="https://klaus.devcaminhante.org/" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700
+                &family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+          rel="stylesheet" />
+
+    <!-- Apply the stored theme before first paint to avoid a flash. -->
+    <script>
+      (function () {
+        try {
+          const stored = localStorage.getItem('theme');
+          const theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+
+          document.documentElement.setAttribute('data-theme', theme);
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <app-root></app-root>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
