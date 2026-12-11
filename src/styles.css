@@ -1,10 +1,6 @@
 @import 'tailwindcss';
 
-/* ==========================================================================
-   Tokens
-   Dark is the default; `data-theme="light"` on <html> flips the palette.
-   ========================================================================== */
-
+/* Tokens: Dark is the default; `data-theme="light"` on <html> flips the palette. */
 :root {
   color-scheme: dark;
 
@@ -56,10 +52,7 @@
   --ring: rgba(21, 128, 61, 0.3);
 }
 
-/* ==========================================================================
-   Base
-   ========================================================================== */
-
+/* Base */
 * {
   box-sizing: border-box;
 }
@@ -80,19 +73,16 @@ body {
   background-repeat: no-repeat;
   background-attachment: fixed;
   color: var(--text);
-  font-family: var(--font-sans);
+  font-family: var(--font-sans), sans-serif;
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
   color: var(--text-strong);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -127,10 +117,7 @@ a:hover {
   border-radius: 3px;
 }
 
-/* ==========================================================================
-   Layout
-   ========================================================================== */
-
+/* Layout */
 .shell {
   width: 100%;
   max-width: var(--maxw);
@@ -150,7 +137,7 @@ a:hover {
   padding: 0.6rem 1rem;
   background: var(--accent);
   color: var(--accent-ink);
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
 }
 
 .skip-link:focus {
@@ -158,12 +145,9 @@ a:hover {
   top: 0.75rem;
 }
 
-/* ==========================================================================
-   Terminal primitives
-   ========================================================================== */
-
+/* Terminal primitives */
 .term {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.82rem;
   color: var(--muted);
   margin: 0 0 0.9rem;
@@ -204,10 +188,7 @@ a:hover {
   }
 }
 
-/* ==========================================================================
-   Header
-   ========================================================================== */
-
+/* Header */
 .site-header {
   position: sticky;
   top: 0;
@@ -226,7 +207,7 @@ a:hover {
 }
 
 .brand {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-weight: 600;
   font-size: 0.98rem;
   color: var(--text-strong);
@@ -260,7 +241,7 @@ a:hover {
   display: flex;
   align-items: center;
   gap: 0.15rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.85rem;
 }
 
@@ -323,10 +304,7 @@ a:hover {
   display: none;
 }
 
-/* ==========================================================================
-   Hero (home)
-   ========================================================================== */
-
+/* Hero (home) */
 .hero {
   display: flex;
   gap: 1.75rem;
@@ -362,7 +340,7 @@ a:hover {
 
 .role {
   margin-top: 0.5rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.82rem;
   color: var(--accent);
   line-height: 1.6;
@@ -383,7 +361,7 @@ a:hover {
 
 .btn {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.82rem;
   padding: 0.5rem 0.9rem;
   border: 1px solid var(--border-strong);
@@ -416,10 +394,7 @@ a:hover {
   color: var(--accent-ink);
 }
 
-/* ==========================================================================
-   Sections & post lists
-   ========================================================================== */
-
+/* Sections & post lists */
 .section-head {
   display: flex;
   align-items: baseline;
@@ -434,7 +409,7 @@ a:hover {
 }
 
 .section-more {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.78rem;
   white-space: nowrap;
 }
@@ -483,7 +458,7 @@ a:hover {
 
 .post-date {
   grid-row: span 2;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.72rem;
   color: var(--muted);
   padding-top: 0.22rem;
@@ -491,7 +466,7 @@ a:hover {
 }
 
 .post-title {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-weight: 600;
   font-size: 1rem;
   line-height: 1.4;
@@ -518,13 +493,10 @@ a:hover {
   }
 }
 
-/* ==========================================================================
-   Post page
-   ========================================================================== */
-
+/* Post page */
 .back {
   display: inline-block;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.8rem;
   color: var(--muted);
   margin-bottom: 1.75rem;
@@ -549,7 +521,7 @@ a:hover {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: 0.85rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.75rem;
   color: var(--muted);
 }
@@ -574,10 +546,7 @@ a:hover {
   color: var(--muted);
 }
 
-/* ==========================================================================
-   Prose (rendered markdown + about page)
-   ========================================================================== */
-
+/* Prose (rendered markdown + about page) */
 .prose {
   font-size: 1.02rem;
   line-height: 1.8;
@@ -636,7 +605,7 @@ a:hover {
 }
 
 .prose code {
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.86em;
   padding: 0.15em 0.4em;
   background: var(--bg-code);
@@ -677,14 +646,11 @@ a:hover {
   padding: 0;
   display: grid;
   gap: 0.55rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.88rem;
 }
 
-/* ==========================================================================
-   Footer
-   ========================================================================== */
-
+/* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
   padding-block: 1.6rem;
@@ -696,7 +662,7 @@ a:hover {
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem 1rem;
-  font-family: var(--font-mono);
+  font-family: var(--font-mono), monospace;
   font-size: 0.75rem;
   color: var(--muted);
 }

@@ -41,7 +41,7 @@ export default defineConfig(() => ({
       },
     }),
     angular(),
-    nitro(),
+    nitro({ ignore: ['**/*.spec.ts', '**/*.test.ts'] }),
   ],
   test: {
     globals: true,
@@ -49,5 +49,23 @@ export default defineConfig(() => ({
     setupFiles: ['src/test-setup.ts'],
     include: ['**/*.spec.ts'],
     reporters: ['default'],
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.ts'],
+      exclude: [
+        'src/**/*.spec.ts',
+        'src/**/*.test.ts',
+        'src/test-setup.ts',
+        'src/vite-env.d.ts',
+        'src/**/*.module.ts',
+      ],
+      reporter: ['text', 'text-summary', 'json-summary', 'html'],
+      thresholds: {
+        statements: 95,
+        branches: 78,
+        functions: 92,
+        lines: 95,
+      },
+    },
   },
 }));

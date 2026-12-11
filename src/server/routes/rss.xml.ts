@@ -5,8 +5,7 @@ import { defineEventHandler, setHeader } from 'h3';
 
 const SITE_URL = 'https://klaus.devcaminhante.org';
 const FEED_TITLE = 'Klaus Ferreira — Blog';
-const FEED_DESCRIPTION =
-  'Posts de Klaus Ferreira sobre desenvolvimento, Linux e a vida de dev.';
+const FEED_DESCRIPTION = 'Posts de Klaus Ferreira sobre desenvolvimento, Linux e a vida de dev.';
 
 interface FeedPost {
   title: string;
@@ -78,15 +77,15 @@ export default defineEventHandler((event) => {
   setHeader(event, 'content-type', 'application/rss+xml; charset=utf-8');
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
-  <channel>
-    <title>${escapeXml(FEED_TITLE)}</title>
-    <link>${SITE_URL}/</link>
-    <description>${escapeXml(FEED_DESCRIPTION)}</description>
-    <language>pt-BR</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
-${items}
-  </channel>
-</rss>`;
+    <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+      <channel>
+        <title>${escapeXml(FEED_TITLE)}</title>
+        <link>${SITE_URL}/</link>
+        <description>${escapeXml(FEED_DESCRIPTION)}</description>
+        <language>pt-BR</language>
+        <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+        <atom:link href="${SITE_URL}/rss.xml" rel="self" type="application/rss+xml" />
+        ${items}
+      </channel>
+    </rss>`;
 });
