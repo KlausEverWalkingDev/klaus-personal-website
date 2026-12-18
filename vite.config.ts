@@ -4,9 +4,43 @@ import analog from '@analogjs/platform';
 import angular from '@analogjs/vite-plugin-angular';
 import nitro from '@analogjs/vite-plugin-nitro';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 
 const SITE_URL = 'https://klaus.devcaminhante.org';
+
+/**
+ * Dev-only bridge for root-level server routes (`/rss.xml`, `/posts/:id`).
+ *
+ * Analog's Nitro dev integration forwards only `/api/*` requests to Nitro;
+ * everything else is server-rendered by Angular. The production Nitro server
+ * registers `src/server/routes/**` at the root, so these routes work in
+ * `pnpm preview`, but in `pnpm dev` they fell through to the `[...not-found]`
+ * page and answered with the 404 page.
+ *
+ * The handlers are also exposed under `/api/*` by the shims in
+ * `src/server/routes/api/`, which re-export the root handlers. This
+ * middleware (registered before `nitro()`, so it runs before Nitro's `/api`
+ * middleware) rewrites the public URLs to those `/api` URLs in dev only and
+ * lets Nitro handle the request exactly as in production. The production
+ * build, the prerendered `/rss.xml`, and the public URLs are unchanged.
+ */
+function devRootServerRoutes(): Plugin {
+  return {
+    name: 'dev-root-server-routes',
+    configureServer(server) {
+      server.middlewares.use((req, _res, next) => {
+        const url = req.url ?? '';
+        const path = url.split('?')[0] ?? '';
+
+        if (path === '/rss.xml' || /^\/posts\/[^/]+\/?$/.test(path)) {
+          req.url = `/api${url}`;
+        }
+
+        next();
+      });
+    },
+  };
+}
 
 // https://vitejs.dev/config/
 export default defineConfig(() => ({
@@ -41,6 +75,9 @@ export default defineConfig(() => ({
       },
     }),
     angular(),
+    // Must run before nitro(): its dev middleware forwards `/api/*` to
+    // Nitro, and the rewrite above has to happen before that check.
+    devRootServerRoutes(),
     nitro({ ignore: ['**/*.spec.ts', '**/*.test.ts'] }),
   ],
   test: {
